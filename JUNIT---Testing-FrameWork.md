@@ -91,14 +91,14 @@ import java.util.*;
 ## Execution order 
 ***
 
-oneTimeSetUp()
-setUp()
-testEmptyCollection()
-tearDown()
-setUp()
-testOneItemCollection()
-tearDown()
-oneTimeTearDown()
+* oneTimeSetUp()
+* setUp()
+* testEmptyCollection()
+* tearDown()
+* setUp()
+* testOneItemCollection()
+* tearDown()
+* oneTimeTearDown()
 
 ## Frequently used Annotations
 
