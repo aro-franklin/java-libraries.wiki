@@ -4,7 +4,7 @@ Junit is a unit testing framework used to test the java based code.
 
 **Features**
 
-1.  providing assertion to API to compare the expected and actual data.
+1.  providing assertion  API to compare the expected and actual data.
 
 1. Provides test fixtures to reuse the code for multiple tests.
 
