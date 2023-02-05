@@ -12,14 +12,14 @@ Junit is a unit testing framework used to write the test the java codes.
 
 ## **Sample Code**
 
-``public class SampleTest{``
+public class SampleTest {
 
-`@Test`
-`public void testSample()`
-`{`
-    `Sample s =new Sample();`
-    `assertEquals("Franklin", s.getName());`
-`}}`
+    @Test
+    public void testSample() {
+
+        Sample s = new Sample();
+        assertEquals("Franklin", s.getName());
+    }}
 
 
 ## Fixtures
@@ -85,8 +85,7 @@ import java.util.*;
     `}`
 `}`
 
-## Execution order 
-***
+**Method Execution Order**
 
 * oneTimeSetUp()
 * setUp()
@@ -125,41 +124,51 @@ import java.util.*;
 
 Frequently used Assertions
 
-AssertEquals
+* AssertEquals
 
-assertArrayEquals
+* assertArrayEquals
 
-assertNotNull
+* assertNotNull
 
-assertNull
+* assertNull
 
-assertNotSame
+* assertNotSame
 
-assertSame
+* assertSame
 
-assertTrue
+* assertTrue
 
-assertFalse
+* assertFalse
 
-fail - The fail assertion used to fails a test throwing an AssertionFailedError. 
+* assertThat
 
-eg :  It can be used to verify that an actual exception is thrown or when we want to make a test failing during its development.
+* fail - The fail assertion used to fails a test  by throwing an AssertionFailedError. 
 
+ when we want to make a test failing during its development. use this  fail API.
 
-@Test
-public void whenCheckingExceptionMessage_thenEqual() {
-    try {
-        methodThatShouldThrowException();
-        fail("Exception not thrown");
-    } catch (UnsupportedOperationException e) {
-        assertEquals("Operation Not Supported", e.getMessage());
+eg :  In the below method , It can be used to verify that an actual exception is thrown or not
+
+If it throws ,it goes to catch block. else fail the tetcase by using the **fail** api
+
+    @Test
+    public void whenCheckingExceptionMessage_thenEqual() {
+
+        try {
+            methodThatShouldThrowException();
+            fail("Exception not thrown");
+        }
+        catch (UnsupportedOperationException e) {
+            assertEquals("Operation Not Supported", e.getMessage());
+        }
     }
-}
 
 
+## Test Execution Order
 
 
+ By default, JUnit executes tests in any order.
 
+To change the test execution order simply annotate your test class using **@FixMethodOrder** and specify one of the available MethodSorters:
 
 
 
