@@ -1,3 +1,7 @@
+
+### JUNIT 4
+
+
 What is Junit ?
 
 Junit is a unit testing framework used to write the test the java codes.
@@ -108,7 +112,7 @@ import java.util.*;
 
 **@Test** - It is a method level annotation used to indicate/state that it is a test case. In Previous versions, we create a method starts with **test** to state that it is a test case.
 
-**@Ignore **-It is just to ignore the testcase from running. Eg: not implemented fully, but written testcases or due to some failures,if the test case is failing .then use this annotation to ignore that case.
+**@Ignore** -It is just to ignore the testcase from running. Eg: not implemented fully, but written testcases or due to some failures,if the test case is failing .then use this annotation to ignore that case.But anyway It'll consider as a test and it's reported as Ignored test case.
 
 **@Test(timeout = 500)** - This timeout paramater used with test annotation is just to ensure that our test case able to complete within the given time. This really helps, if we have a SLA agreement for the service. The configured time is in millisecond.
 
@@ -166,12 +170,103 @@ If it throws ,it goes to catch block. else fail the tetcase by using the **fail*
 ## Test Execution Order
 
 
- By default, JUnit executes tests in any order.
+* By default, JUnit executes tests in any order.
 
-To change the test execution order simply annotate your test class using **@FixMethodOrder** and specify one of the available MethodSorters:
+* To change the test execution order simply annotate your test class using **@FixMethodOrder** and specify one of the available MethodSorters:
+
+* It is a class Level Annotation.
+
+Eg:
+
+**@FixMethodOrder(MethodSorters.JVM)**  - Leave the method to any order by the JVM.
+
+**@FixMethodOrder(MethodSorters.NAME_ASCENDING)** - Sorts the test Methods by Method name, in lexicographic order.
+
+
+## Aggregating Tests in Suites
+
+To run multiple test cases from different test classes  in a same time. Then Make it as suite and run it.
+
+To create a suite in junit 4
+
+Just create a class ie(suite class eq:TestSuite.class) and annotate it with 
+
+@RunWith(Suite.class),
+
+then annotate it with @SuiteClassess({
+//add the classes, we want to run it as suite
+ eg:` LoginTest.class,`
+     `UserTest.class`
+`})`
+
+## Exception Testing
+
+In some cases, We have to verify that the code throws right exception or not.
+
+To check that, 3 options are available
+
+1. Expected Exceptions `(@Test(expected = IndexOutofBoundException.class))`
+
+1. use try/catch 
+
+1. ExpectedException Rule
+
+
+**use try/catch** 
+In expected parameter of test,We can only validate what type of exception it throws.We can't validate the error Message, To do that, we use try/catch
+
+  `@Test`
+    `public void testExceptionMessage() {`
+
+        `try {`
+            `new ArrayList<Object>().get(0);`
+            `fail("Expected an IndexOutOfBoundsException to be thrown");`
+        `}`
+        `catch (IndexOutOfBoundsException anIndexOutOfBoundsException) {`
+            `assertThat(anIndexOutOfBoundsException.getMessage(), is("Index: 0, Size: 0"));`
+        `}`
+    `}`
+
+The above method throws exception, and also we can validate the message in catch block.
+
+3. **Expected Exception Rule**
+
+As the name suggests, we can use the **ExpectedException** rule to verify that some code throws an expected exception.
+
+`@Rule`
+    `public final ExpectedException thrown = ExpectedException.none();`
+
+
+    `@Test`
+    `public void givenIllegalArgument_whenExceptionThrown_MessageAndCauseMatches() {`
+
+        `thrown.expect(IllegalArgumentException.class);`
+        `thrown.expectCause(isA(NullPointerException.class));`
+        `thrown.expectMessage("This is illegal");`
+
+        `throw new IllegalArgumentException("This is illegal", new NullPointerException());`
+    `}`
 
 
 
+
+## Rule
+
+JUnit provides a number of useful predefined rules as part of the library. We can find all these rules in the **org.junit.rules package.**
+
+The field annotate with @rule will create and delete the rule for each test case. eg:
+* Using the TemporaryFolder rule, we can manage the creation of files and folders that should be deleted when the test method terminates
+
+
+So how can we use rules? We can use JUnit 4 rules by following these simple steps:
+
+* Add a public field to our test class and ensure that the type of this field is a subtype of the org.junit.rules.TestRule interface
+
+* Annotate the field with the @Rule annotation
+
+For Eg, refer the expectedException rule code.
+
+To know more about [rules](https://www.baeldung.com/junit-4-rules)
 
 
 
